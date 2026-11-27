@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi amor, Sarita 💜</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display, Plus Jakarta Sans & Caveat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        handwriting: ['"Caveat"', 'cursive'],
+                    },
+                    colors: {
+                        cream: '#FFFDFB',
+                        lavender: {
+                            50: '#FAF5FF',
+                            100: '#F3E8FF',
+                            200: '#E9D5FF',
+                            300: '#D8B4FE',
+                            400: '#C084FC',
+                            500: '#A855F7',
+                            600: '#9333EA',
+                            700: '#7E22CE',
+                            900: '#4C1D95',
+                        },
+                        blush: {
+                            50: '#FFF1F2',
+                            100: '#FFE4E6',
+                            200: '#FECDD3',
+                            300: '#FDA4AF',
+                            400: '#FB7185',
+                            500: '#F43F5E',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'spin-slow': 'spin 8s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FFFDFB;
+            color: #3B2848;
+            overflow-x: hidden;
+        }
+
+        /* Fondo con gradientes suaves */
+        .bg-romantic-mesh {
+            background-color: #FFFDFB;
+            background-image: 
+                radial-gradient(at 10% 10%, rgba(233, 213, 255, 0.55) 0px, transparent 50%),
+                radial-gradient(at 90% 15%, rgba(254, 205, 211, 0.45) 0px, transparent 50%),
+                radial-gradient(at 50% 60%, rgba(243, 232, 255, 0.5) 0px, transparent 50%),
+                radial-gradient(at 85% 90%, rgba(255, 228, 230, 0.55) 0px, transparent 50%);
+        }
+
+        /* Partículas flotantes de fondo */
+        .floating-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.25;
+            animation: rise var(--duration) linear infinite;
+        }
+
+        @keyframes rise {
+            0% {
+                transform: translateY(105vh) scale(0.8) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.3;
+            }
+            80% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.2) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Estilo Polaroid */
+        .polaroid-card {
+            background: #FFFFFF;
+            padding: 12px 12px 24px 12px;
+            box-shadow: 0 10px 25px -5px rgba(126, 34, 206, 0.12), 0 8px 10px -6px rgba(244, 63, 94, 0.08);
+            transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .polaroid-card:hover {
+            transform: translateY(-6px) rotate(0deg) !important;
+            box-shadow: 0 20px 30px -10px rgba(126, 34, 206, 0.22);
+            z-index: 10;
+        }
+
+        /* Efecto Carta / Sobre */
+        .envelope-card {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .envelope-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #C084FC, #FB7185);
+        }
+
+        /* Sello de cupón canjeado */
+        .redeemed-stamp {
+            border: 3px solid #9333EA;
+            color: #9333EA;
+            font-weight: 800;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            padding: 4px 12px;
+            border-radius: 8px;
+            transform: rotate(-12deg);
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 4px 12px rgba(147, 51, 234, 0.2);
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF5FF;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D8B4FE;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #A855F7;
+        }
+
+        /* Muescas de cupón */
+        .coupon-notch-left, .coupon-notch-right {
+            position: absolute;
+            top: 50%;
+            width: 24px;
+            height: 24px;
+            background-color: #FFFDFB;
+            border-radius: 50%;
+            transform: translateY(-50%);
+        }
+        .coupon-notch-left { left: -12px; }
+        .coupon-notch-right { right: -12px; }
+
+        /* Modales */
+        .modal-backdrop {
+            background-color: rgba(46, 16, 73, 0.45);
+            backdrop-filter: blur(6px);
+        }
+    </style>
+</head>
+<body class="bg-romantic-mesh font-sans antialiased selection:bg-lavender-200 selection:text-lavender-900">
+
+    <!-- Contenedor de corazones flotantes decorativos -->
+    <div id="floating-hearts-container" aria-hidden="true"></div>
+
+    <!-- Barra de Navegación Flotante -->
+    <header class="sticky top-0 z-40 backdrop-blur-md bg-white/75 border-b border-lavender-100 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+            <a href="#inicio" class="flex items-center gap-2 group">
+                <span class="w-9 h-9 rounded-full bg-gradient-to-tr from-lavender-500 to-blush-400 text-white flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
+                    💜
+                </span>
+                <span class="font-serif font-bold text-lg sm:text-xl bg-gradient-to-r from-lavender-700 to-blush-500 bg-clip-text text-transparent">
+                    Para Sarita
+                </span>
+            </a>
+
+            <!-- Menú Desktop -->
+            <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-purple-900/80">
+                <a href="#historia" class="hover:text-lavender-600 transition-colors">Historia</a>
+                <a href="#cartas" class="hover:text-lavender-600 transition-colors">Cartas</a>
+                <a href="#razones" class="hover:text-lavender-600 transition-colors">Te Amo</a>
+                <a href="#ruleta" class="hover:text-lavender-600 transition-colors">Citas</a>
+                <a href="#cupones" class="hover:text-lavender-600 transition-colors">Cupones</a>
+                <a href="#album" class="hover:text-lavender-600 transition-colors">Álbum</a>
+                <a href="#juego" class="hover:text-lavender-600 transition-colors">Minijuego</a>
+            </nav>
+
+            <!-- Controles Rápidos (Música + Modo Edición) -->
+            <div class="flex items-center gap-2">
+                <button id="music-toggle-btn" onclick="toggleMusic()" title="Melodía romántica"
+                    class="flex items-center gap-1.5 px-3 py-2 rounded-full bg-lavender-100 hover:bg-lavender-200 text-lavender-800 text-xs sm:text-sm font-semibold transition-all shadow-sm">
+                    <i data-lucide="music" class="w-4 h-4 text-lavender-600"></i>
+                    <span id="music-status-text" class="hidden sm:inline">Música</span>
+                </button>
+
+                <button id="edit-mode-btn" onclick="toggleEditMode()" title="Activar o desactivar edición"
+                    class="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-gradient-to-r from-lavender-600 to-blush-500 text-white text-xs sm:text-sm font-semibold shadow-md hover:opacity-95 transition-all">
+                    <i data-lucide="edit-3" class="w-4 h-4"></i>
+                    <span id="edit-mode-label">Personalizar</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Navegación Móvil Horizontal -->
+        <div class="flex lg:hidden overflow-x-auto gap-2 px-4 py-2 border-t border-lavender-50 text-xs font-medium text-purple-900/80 no-scrollbar">
+            <a href="#inicio" class="shrink-0 px-3 py-1 rounded-full bg-lavender-50 hover:bg-lavender-100">Inicio</a>
+            <a href="#historia" class="shrink-0 px-3 py-1 rounded-full bg-lavender-50 hover:bg-lavender-100">Historia</a>
+            <a href="#cartas" class="shrink-0 px-3 py-1 rounded-full bg-lavender-50 hover:bg-lavender-100">Cartas</a>
+            <a href="#razones" class="shrink-0 px-3 py-1 rounded-full bg-lavender-50 hover:bg-lavender-100">Razones</a>
+            <a href="#ruleta" class="shrink-0 px-3 py-1 rounded-full bg-lavender-50 hover:bg-lavender-100">Ruleta</a>
+            <a href="#cupones" class="shrink-0 px-3 py-1 rounded-full bg-lavender-50 hover:bg-lavender-100">Cupones</a>
+            <a href="#album" class="shrink-0 px-3 py-1 rounded-full bg-lavender-50 hover:bg-lavender-100">Álbum</a>
+            <a href="#juego" class="shrink-0 px-3 py-1 rounded-full bg-lavender-50 hover:bg-lavender-100">Juego 💜</a>
+        </div>
+    </header>
+
+    <!-- Banner de Modo Edición (Visible cuando está activo) -->
+    <div id="edit-banner" class="hidden bg-lavender-900 text-white text-center py-2.5 px-4 text-xs sm:text-sm shadow-inner">
+        <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-center gap-3">
+            <span>✨ <strong>Modo Personalización Activo:</strong> Haz clic en los textos editables, agrega recuerdos o cambia la fecha. Todo se guarda automáticamente.</span>
+            <button onclick="resetAllData()" class="underline text-blush-200 hover:text-white font-semibold ml-2">
+                Restaurar valores originales
+            </button>
+        </div>
+    </div>
+
+    <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 space-y-24 pb-24">
+
+        <!-- 1. PANTALLA DE BIENVENIDA / HERO -->
+        <section id="inicio" class="pt-10 sm:pt-16 text-center flex flex-col items-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-lavender-200 shadow-sm text-lavender-700 text-xs sm:text-sm font-semibold mb-6 animate-float">
+                <span>Un rincón hecho solo para ti</span>
+                <span>💜</span>
+            </div>
+
+            <h1 id="hero-title" contenteditable="false"
+                class="editable-field font-serif text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight bg-gradient-to-r from-lavender-800 via-purple-600 to-blush-500 bg-clip-text text-transparent pb-2 max-w-4xl">
+                Para mi amor, Sarita 💜
+            </h1>
+
+            <p id="hero-subtitle" contenteditable="false"
+                class="editable-field mt-4 text-base sm:text-xl text-purple-950/75 max-w-2xl leading-relaxed">
+                Cada día a tu lado se siente como mi lugar favorito en el mundo. Aquí guardo nuestros recuerdos, mis palabras y todo lo que amo de ti.
+            </p>
+
+            <!-- Contador en Tiempo Real -->
+            <div class="mt-10 w-full max-w-3xl bg-white/85 backdrop-blur-md rounded-3xl p-6 sm:p-8 border border-lavender-200/80 shadow-xl shadow-lavender-200/40">
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-2 mb-6">
+                    <span class="text-xs sm:text-sm uppercase tracking-widest font-bold text-lavender-600 flex items-center gap-1.5">
+                        <i data-lucide="clock" class="w-4 h-4"></i>
+                        Tiempo escribiendo nuestra historia
+                    </span>
+                    <div class="flex items-center gap-2">
+                        <span id="start-date-display" class="text-xs text-purple-800/70 font-medium"></span>
+                        <button onclick="openDateModal()" class="edit-only hidden text-xs bg-lavender-100 hover:bg-lavender-200 text-lavender-800 px-2.5 py-1 rounded-full font-semibold transition">
+                            Cambiar fecha
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5">
+                    <div class="bg-gradient-to-b from-lavender-50 to-white rounded-2xl p-4 border border-lavender-100 shadow-sm">
+                        <div id="count-days" class="font-serif text-3xl sm:text-5xl font-bold text-lavender-700">0</div>
+                        <div class="text-xs sm:text-sm font-semibold text-purple-900/60 mt-1">Días</div>
+                    </div>
+                    <div class="bg-gradient-to-b from-blush-50 to-white rounded-2xl p-4 border border-blush-100 shadow-sm">
+                        <div id="count-hours" class="font-serif text-3xl sm:text-5xl font-bold text-blush-500">0</div>
+                        <div class="text-xs sm:text-sm font-semibold text-purple-900/60 mt-1">Horas</div>
+                    </div>
+                    <div class="bg-gradient-to-b from-lavender-50 to-white rounded-2xl p-4 border border-lavender-100 shadow-sm">
+                        <div id="count-minutes" class="font-serif text-3xl sm:text-5xl font-bold text-lavender-700">0</div>
+                        <div class="text-xs sm:text-sm font-semibold text-purple-900/60 mt-1">Minutos</div>
+                    </div>
+                    <div class="bg-gradient-to-b from-blush-50 to-white rounded-2xl p-4 border border-blush-100 shadow-sm">
+                        <div id="count-seconds" class="font-serif text-3xl sm:text-5xl font-bold text-blush-500">0</div>
+                        <div class="text-xs sm:text-sm font-semibold text-purple-900/60 mt-1">Segundos</div>
+                    </div>
+                </div>
+
+                <p class="mt-5 font-handwriting text-2xl sm:text-3xl text-lavender-700">
+                    ...y cada segundo te quiero un poquito más 💜
+                </p>
+            </div>
+        </section>
+
+        <!-- 8. CAJA DE MÚSICA / AMBIENTE ROMÁNTICO -->
+        <section id="musica" class="max-w-3xl mx-auto">
+            <div class="bg-gradient-to-r from-lavender-100/90 via-white to-blush-100/90 rounded-3xl p-6 sm:p-8 border border-lavender-200 shadow-lg flex flex-col sm:flex-row items-center gap-6">
+                <!-- Vinilo animado -->
+                <div class="relative shrink-0">
+                    <div id="vinyl-disc" class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-tr from-purple-950 via-lavender-800 to-purple-900 flex items-center justify-center shadow-xl border-4 border-white">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-blush-300 to-lavender-300 flex items-center justify-center text-white text-sm shadow-inner">
+                            💜
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex-1 text-center sm:text-left">
+                    <span class="text-xs font-bold uppercase tracking-wider text-blush-500">Nuestra Melodía Ambiental</span>
+                    <h3 id="music-title" contenteditable="false" class="editable-field font-serif text-xl sm:text-2xl font-bold text-purple-950 mt-0.5">
+                        Serenata Estrellada para Sarita
+                    </h3>
+                    <p id="music-dedication" contenteditable="false" class="editable-field text-sm text-purple-900/75 mt-1">
+                        "Dale play mientras lees cada rincón de esta página. Esta melodía suena suave como la paz que me das."
+                    </p>
+                </div>
+
+                <div class="shrink-0 flex flex-col items-center gap-2">
+                    <button id="music-main-btn" onclick="toggleMusic()"
+                        class="w-14 h-14 rounded-full bg-gradient-to-r from-lavender-600 to-blush-500 text-white flex items-center justify-center shadow-lg hover:scale-105 active:scale-95 transition-all">
+                        <i id="music-main-icon" data-lucide="play" class="w-6 h-6 ml-0.5"></i>
+                    </button>
+                    <span id="music-badge" class="text-[11px] font-semibold text-lavender-700">Toca para escuchar</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. NUESTRA HISTORIA (LÍNEA DE TIEMPO INTERACTIVA) -->
+        <section id="historia" class="scroll-mt-24">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-lavender-600">Capítulo a capítulo</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-purple-950 mt-1">Nuestra Historia 💜</h2>
+                <p class="text-sm sm:text-base text-purple-900/70 mt-2">
+                    Los momentos que nos trajeron hasta aquí y todos los sueños que aún nos faltan por cumplir.
+                </p>
+                <button onclick="openTimelineModal()"
+                    class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-lavender-100 hover:bg-lavender-200 text-lavender-800 text-sm font-semibold transition">
+                    <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                    Agregar nuevo momento
+                </button>
+            </div>
+
+            <!-- Contenedor de Línea de Tiempo -->
+            <div class="relative max-w-4xl mx-auto">
+                <!-- Línea vertical central -->
+                <div class="absolute left-5 sm:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-lavender-300 via-blush-300 to-lavender-300 sm:-translate-x-1/2"></div>
+
+                <div id="timeline-container" class="space-y-8">
+                    <!-- Se renderiza dinámicamente con JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. CARTAS DE AMOR INTERACTIVAS ("ÁBREME CUANDO...") -->
+        <section id="cartas" class="scroll-mt-24">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-blush-500">Palabras desde el corazón</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-purple-950 mt-1">Ábreme Cuando... 💌</h2>
+                <p class="text-sm sm:text-base text-purple-900/70 mt-2">
+                    Elige un sobre según lo que necesite tu corazón hoy. Siempre estaré contigo en cada palabra.
+                </p>
+                <button onclick="openNewLetterModal()"
+                    class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blush-100 hover:bg-blush-200 text-blush-600 text-sm font-semibold transition">
+                    <i data-lucide="mail-plus" class="w-4 h-4"></i>
+                    Escribir nueva carta
+                </button>
+            </div>
+
+            <div id="letters-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Se renderiza dinámicamente con JS -->
+            </div>
+        </section>
+
+        <!-- 4. RAZONES POR LAS QUE TE AMO -->
+        <section id="razones" class="scroll-mt-24">
+            <div class="bg-white/90 backdrop-blur-md rounded-3xl p-8 sm:p-12 border border-lavender-200 shadow-xl shadow-lavender-100/60 max-w-4xl mx-auto text-center">
+                <span class="text-xs font-bold uppercase tracking-widest text-lavender-600">Infinitas razones</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-purple-950 mt-1">Razones por las que te amo 💜</h2>
+                <p class="text-sm text-purple-900/70 mt-2">Haz clic en el botón para descubrir una razón especial</p>
+
+                <!-- Tarjeta de Razón Activa -->
+                <div class="my-8 min-h-[160px] flex flex-col items-center justify-center bg-gradient-to-br from-lavender-50 via-white to-blush-50 rounded-2xl p-6 sm:p-8 border border-lavender-100 relative overflow-hidden">
+                    <span id="reason-counter" class="text-xs font-bold text-lavender-500 uppercase tracking-wider mb-2">Razón #1</span>
+                    <p id="reason-text" class="font-serif italic text-xl sm:text-2xl md:text-3xl text-purple-950 transition-all duration-300">
+                        "Porque tu sonrisa tiene el poder de iluminar hasta mis días más nublados."
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <button onclick="showNextReason()"
+                        class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-gradient-to-r from-lavender-600 to-blush-500 text-white font-semibold shadow-lg hover:scale-105 active:scale-95 transition-all">
+                        <i data-lucide="sparkles" class="w-5 h-5"></i>
+                        <span>Descubrir otra razón</span>
+                    </button>
+                </div>
+
+                <!-- Formulario rápido para añadir razón -->
+                <form onsubmit="addReason(event)" class="mt-8 pt-6 border-t border-lavender-100 flex flex-col sm:flex-row gap-2 max-w-xl mx-auto">
+                    <input type="text" id="new-reason-input" required placeholder="Añadir otra razón por la que la amas..."
+                        class="flex-1 px-4 py-2.5 rounded-full bg-lavender-50/70 border border-lavender-200 text-sm focus:outline-none focus:ring-2 focus:ring-lavender-400">
+                    <button type="submit" class="px-5 py-2.5 rounded-full bg-lavender-700 hover:bg-lavender-800 text-white text-sm font-semibold transition">
+                        Guardar razón
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- 5. RULETA DE CITAS / PLANES JUNTOS -->
+        <section id="ruleta" class="scroll-mt-24">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-blush-500">¿Qué hacemos hoy?</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-purple-950 mt-1">Ruleta de Citas Juntos 🎡</h2>
+                <p class="text-sm sm:text-base text-purple-900/70 mt-2">
+                    Cuando no sepamos qué plan elegir, dejemos que el destino decida nuestra próxima aventura.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white/85 rounded-3xl p-6 sm:p-10 border border-lavender-200 shadow-lg">
+                <!-- Canvas de la Ruleta -->
+                <div class="lg:col-span-6 flex flex-col items-center justify-center relative">
+                    <!-- Puntero superior -->
+                    <div class="w-0 h-0 border-l-[14px] border-l-transparent border-r-[14px] border-r-transparent border-t-[24px] border-t-purple-900 z-20 -mb-3 drop-shadow-md"></div>
+                    
+                    <div class="relative w-64 h-64 sm:w-80 sm:h-80">
+                        <canvas id="wheel-canvas" width="320" height="320" class="w-full h-full rounded-full shadow-xl border-4 border-white"></canvas>
+                        <button onclick="spinWheel()" id="spin-btn"
+                            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full bg-white text-purple-900 font-bold text-xs uppercase tracking-wider shadow-lg border-4 border-lavender-300 hover:scale-105 active:scale-95 transition-all z-10">
+                            Girar 💜
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Resultado y Gestión de Planes -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="bg-gradient-to-r from-lavender-50 to-blush-50 rounded-2xl p-6 border border-lavender-200 text-center">
+                        <span class="text-xs font-bold uppercase tracking-wider text-lavender-600">Plan Seleccionado</span>
+                        <h3 id="wheel-result" class="font-serif text-2xl sm:text-3xl font-bold text-purple-950 mt-2">
+                            ¡Gira la ruleta para ver nuestro plan!
+                        </h3>
+                    </div>
+
+                    <!-- Añadir plan -->
+                    <form onsubmit="addWheelOption(event)" class="flex gap-2">
+                        <input type="text" id="new-plan-input" required placeholder="Ej: Noche de astronomía y chocolate..."
+                            class="flex-1 px-4 py-2.5 rounded-full bg-cream border border-lavender-200 text-sm focus:outline-none focus:ring-2 focus:ring-lavender-400">
+                        <button type="submit" class="px-4 py-2.5 rounded-full bg-lavender-600 hover:bg-lavender-700 text-white text-sm font-semibold transition shrink-0">
+                            + Añadir
+                        </button>
+                    </form>
+
+                    <!-- Lista de planes actuales -->
+                    <div>
+                        <p class="text-xs font-semibold text-purple-900/60 mb-2">Planes en la ruleta:</p>
+                        <div id="wheel-options-list" class="flex flex-wrap gap-2 max-h-36 overflow-y-auto pr-1">
+                            <!-- Chips dinámicos -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. CUPONERA DE AMOR CANJEABLE -->
+        <section id="cupones" class="scroll-mt-24">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-lavender-600">Válidos en cualquier momento</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-purple-950 mt-1">Cuponera de Amor 🎟️</h2>
+                <p class="text-sm sm:text-base text-purple-900/70 mt-2">
+                    Canjea cualquiera de estos vales cuando quieras. ¡No tienen fecha de vencimiento!
+                </p>
+                <div class="mt-4 flex flex-wrap justify-center gap-2">
+                    <button onclick="openCouponModal()"
+                        class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-lavender-100 hover:bg-lavender-200 text-lavender-800 text-sm font-semibold transition">
+                        <i data-lucide="ticket" class="w-4 h-4"></i>
+                        Crear nuevo cupón
+                    </button>
+                    <button onclick="resetAllCoupons()"
+                        class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-lavender-200 hover:bg-lavender-50 text-purple-800 text-sm font-medium transition">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        Renovar usados
+                    </button>
+                </div>
+            </div>
+
+            <div id="coupons-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Cupones dinámicos -->
+            </div>
+        </section>
+
+        <!-- 7. ÁLBUM DE RECUERDOS / GALERÍA POLAROID -->
+        <section id="album" class="scroll-mt-24">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-blush-500">Nuestros momentos favoritos</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-purple-950 mt-1">Álbum de Recuerdos 📸</h2>
+                <p class="text-sm sm:text-base text-purple-900/70 mt-2">
+                    Sube nuestras fotos favoritas desde tu celular o computador y escribe la historia detrás de cada una.
+                </p>
+                <button onclick="openPhotoModal()"
+                    class="mt-4 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-lavender-600 to-blush-500 text-white text-sm font-semibold shadow-md hover:opacity-95 transition">
+                    <i data-lucide="camera" class="w-4 h-4"></i>
+                    Subir foto al álbum
+                </button>
+            </div>
+
+            <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 px-2">
+                <!-- Polaroids dinámicas -->
+            </div>
+        </section>
+
+        <!-- 9. MINIJUEGO: ATRAPA LOS CORAZONES -->
+        <section id="juego" class="scroll-mt-24">
+            <div class="text-center max-w-2xl mx-auto mb-8">
+                <span class="text-xs font-bold uppercase tracking-widest text-lavender-600">Desafío romántico</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-purple-950 mt-1">Atrapa los Corazones 💜</h2>
+                <p class="text-sm sm:text-base text-purple-900/70 mt-2">
+                    Mueve la canasta (con el mouse o deslizando tu dedo) y atrapa <strong>10 corazones morados</strong> para desbloquear una sorpresa secreta.
+                </p>
+            </div>
+
+            <div class="max-w-2xl mx-auto bg-white/90 rounded-3xl p-4 sm:p-6 border border-lavender-200 shadow-xl">
+                <div class="flex items-center justify-between mb-4 px-2">
+                    <div class="flex items-center gap-2">
+                        <span class="text-sm font-bold text-purple-900">Puntos:</span>
+                        <span id="game-score" class="px-3 py-1 rounded-full bg-lavender-100 text-lavender-800 font-bold text-sm">0 / 10</span>
+                    </div>
+                    <button id="start-game-btn" onclick="startHeartGame()"
+                        class="px-5 py-2 rounded-full bg-gradient-to-r from-lavender-600 to-blush-500 text-white text-sm font-semibold shadow hover:opacity-95 transition">
+                        Iniciar Juego
+                    </button>
+                </div>
+
+                <!-- Contenedor responsivo del Canvas del Juego -->
+                <div id="game-container" class="relative w-full h-80 sm:h-96 rounded-2xl overflow-hidden bg-gradient-to-b from-lavender-50 via-cream to-blush-50 border border-lavender-100 touch-none select-none">
+                    <canvas id="game-canvas" class="w-full h-full block"></canvas>
+                    
+                    <!-- Overlay inicial / victoria -->
+                    <div id="game-overlay" class="absolute inset-0 bg-white/80 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center">
+                        <div class="text-5xl mb-3 animate-bounce">💜</div>
+                        <h3 id="game-overlay-title" class="font-serif text-2xl font-bold text-purple-950">¿Lista para jugar, Sarita?</h3>
+                        <p id="game-overlay-desc" class="text-sm text-purple-900/75 mt-2 max-w-md">
+                            Atrapa 10 corazones que caen del cielo para descubrir un mensaje escondido solo para ti.
+                        </p>
+                        <button onclick="startHeartGame()" class="mt-5 px-6 py-2.5 rounded-full bg-lavender-600 hover:bg-lavender-700 text-white font-semibold text-sm shadow-md transition">
+                            ¡Jugar ahora!
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Romántico -->
+    <footer class="border-t border-lavender-100 bg-white/70 py-10 text-center px-4">
+        <p class="font-serif text-xl text-purple-950">Hecho con todo mi amor para <span class="text-lavender-600 font-bold">Sarita</span> 💜</p>
+        <p class="text-xs text-purple-900/60 mt-2">Cada rincón de esta página guarda un pedacito de lo que siento por ti.</p>
+    </footer>
+
+    <!-- ================= MODALES INTERACTIVOS ================= -->
+
+    <!-- Modal Leer Carta -->
+    <div id="letter-modal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4">
+        <div class="bg-cream rounded-3xl max-w-lg w-full p-6 sm:p-8 border-2 border-lavender-200 shadow-2xl relative animate-float" style="animation-duration: 0.3s; animation-iteration-count: 1;">
+            <button onclick="closeModal('letter-modal')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-lavender-100 hover:bg-lavender-200 text-lavender-800 flex items-center justify-center">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div class="text-center mb-4">
+                <span class="text-3xl">💌</span>
+                <h3 id="modal-letter-title" class="font-serif text-2xl font-bold text-purple-950 mt-2"></h3>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-lavender-100 shadow-inner max-h-[60vh] overflow-y-auto">
+                <p id="modal-letter-body" class="text-purple-950/90 leading-relaxed whitespace-pre-line text-sm sm:text-base"></p>
+                <p class="font-handwriting text-2xl text-lavender-600 text-right mt-6">Con todo mi amor 💜</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Nueva Carta -->
+    <div id="new-letter-modal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 border border-lavender-200 shadow-2xl">
+            <h3 class="font-serif text-2xl font-bold text-purple-950 mb-4">Escribir nueva carta 💌</h3>
+            <form onsubmit="saveNewLetter(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-purple-900 uppercase mb-1">Título del sobre</label>
+                    <input type="text" id="letter-title-input" required placeholder="Ej: Ábreme cuando necesites un abrazo"
+                        class="w-full px-4 py-2.5 rounded-xl bg-lavender-50 border border-lavender-200 text-sm focus:outline-none focus:ring-2 focus:ring-lavender-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-purple-900 uppercase mb-1">Mensaje de amor</label>
+                    <textarea id="letter-content-input" rows="5" required placeholder="Escribe aquí tus palabras para Sarita..."
+                        class="w-full px-4 py-2.5 rounded-xl bg-lavender-50 border border-lavender-200 text-sm focus:outline-none focus:ring-2 focus:ring-lavender-400"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('new-letter-modal')" class="px-4 py-2 rounded-full text-sm font-semibold text-purple-700 hover:bg-lavender-50">Cancelar</button>
+                    <button type="submit" class="px-5 py-2 rounded-full bg-lavender-600 hover:bg-lavender-700 text-white text-sm font-semibold">Guardar carta</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Nuevo / Editar Hito Historia -->
+    <div id="timeline-modal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 border border-lavender-200 shadow-2xl">
+            <h3 id="timeline-modal-heading" class="font-serif text-2xl font-bold text-purple-950 mb-4">Nuevo Recuerdo en Nuestra Historia ✨</h3>
+            <form onsubmit="saveTimelineItem(event)" class="space-y-4">
+                <input type="hidden" id="timeline-edit-id">
+                <div>
+                    <label class="block text-xs font-bold text-purple-900 uppercase mb-1">Fecha o Etapa</label>
+                    <input type="text" id="timeline-date-input" required placeholder="Ej: Octubre 2026"
+                        class="w-full px-4 py-2.5 rounded-xl bg-lavender-50 border border-lavender-200 text-sm focus:outline-none focus:ring-2 focus:ring-lavender-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-purple-900 uppercase mb-1">Título del momento</label>
+                    <input type="text" id="timeline-title-input" required placeholder="Ej: El día que nos conocimos en el campamento"
+                        class="w-full px-4 py-2.5 rounded-xl bg-lavender-50 border border-lavender-200 text-sm focus:outline-none focus:ring-2 focus:ring-lavender-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-purple-900 uppercase mb-1">Descripción</label>
+                    <textarea id="timeline-desc-input" rows="3" required placeholder="Cuenta qué pasó ese día especial..."
+                        class="w-full px-4 py-2.5 rounded-xl bg-lavender-50 border border-lavender-200 text-sm focus:outline-none focus:ring-2 focus:ring-lavender-400"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('timeline-modal')" class="px-4 py-2 rounded-full text-sm font-semibold text-purple-700 hover:bg-lavender-50">Cancelar</button>
+                    <button type="submit" class="px-5 py-2 rounded-full bg-lavender-600 hover:bg-lavender-700 text-white text-sm font-semibold">Guardar momento</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Subir Foto Polaroid -->
+    <div id="photo-modal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 border border-lavender-200 shadow-2xl">
+            <h3 class="font-serif text-2xl font-bold text-purple-950 mb-4">Añadir Foto al Álbum 📸</h3>
+            <form onsubmit="savePhoto(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-purple-900 uppercase mb-1">Selecciona una foto</label>
+                    <input type="file" id="photo-file-input" accept="image/*" required
+                        class="w-full text-sm text-purple-900 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-lavender-100 file:text-lavender-700 hover:file:bg-lavender-200">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-purple-900 uppercase mb-1">Descripción o frase corta</label>
+                    <input type="text" id="photo-caption-input" required placeholder="Ej: Nuestra tarde favorita juntos 💜"
+                        class="w-full px-4 py-2.5 rounded-xl bg-lavender-50 border border-lavender-200 text-sm focus:outline-none focus:ring-2 focus:ring-lavender-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-purple-900 uppercase mb-1">Fecha</label>
+                    <input type="text" id="photo-date-input" required placeholder="Ej: Noviembre 2026"
+                        class="w-full px-4 py-2.5 rounded-xl bg-lavender-50 border border-lavender-200 text-sm focus:outline-none focus:ring-2 focus:ring-lavender-400">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('photo-modal')" class="px-4 py-2 rounded-full text-sm font-semibold text-purple-700 hover:bg-lavender-50">Cancelar</button>
+                    <button type="submit" class="px-5 py-2 rounded-full bg-gradient-to-r from-lavender-600 to-blush-500 text-white text-sm font-semibold">Añadir Polaroid</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Nuevo Cupón -->
+    <div id="coupon-modal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 border border-lavender-200 shadow-2xl">
+            <h3 class="font-serif text-2xl font-bold text-purple-950 mb-4">Crear Nuevo Cupón 🎟️</h3>
+            <form onsubmit="saveNewCoupon(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-purple-900 uppercase mb-1">Título del vale</label>
+                    <input type="text" id="coupon-title-input" required placeholder="Ej: Vale por un desayuno en la cama"
+                        class="w-full px-4 py-2.5 rounded-xl bg-lavender-50 border border-lavender-200 text-sm focus:outline-none focus:ring-2 focus:ring-lavender-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-purple-900 uppercase mb-1">Detalle</label>
+                    <input type="text" id="coupon-desc-input" required placeholder="Ej: Incluye café calientito y consentimiento extra"
+                        class="w-full px-4 py-2.5 rounded-xl bg-lavender-50 border border-lavender-200 text-sm focus:outline-none focus:ring-2 focus:ring-lavender-400">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('coupon-modal')" class="px-4 py-2 rounded-full text-sm font-semibold text-purple-700 hover:bg-lavender-50">Cancelar</button>
+                    <button type="submit" class="px-5 py-2 rounded-full bg-lavender-600 hover:bg-lavender-700 text-white text-sm font-semibold">Crear cupón</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Configurar Fecha Inicio -->
+    <div id="date-modal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 border border-lavender-200 shadow-2xl">
+            <h3 class="font-serif text-xl font-bold text-purple-950 mb-3">Fecha de Inicio 💜</h3>
+            <p class="text-xs text-purple-800/75 mb-4">Elige la fecha desde la cual quieres que cuente el reloj de su historia:</p>
+            <form onsubmit="saveStartDate(event)" class="space-y-4">
+                <input type="datetime-local" id="start-date-input" required
+                    class="w-full px-4 py-2.5 rounded-xl bg-lavender-50 border border-lavender-200 text-sm focus:outline-none focus:ring-2 focus:ring-lavender-400">
+                <div class="flex justify-end gap-2">
+                    <button type="button" onclick="closeModal('date-modal')" class="px-4 py-2 rounded-full text-sm font-semibold text-purple-700">Cancelar</button>
+                    <button type="submit" class="px-5 py-2 rounded-full bg-lavender-600 text-white text-sm font-semibold">Guardar fecha</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast de Notificación -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-purple-950 text-white px-5 py-3 rounded-full shadow-xl text-sm font-medium flex items-center gap-2">
+        <span>💜</span>
+        <span id="toast-msg">Cambios guardados</span>
+    </div>
+
+    <script>
+        /* ==========================================================================
+           1. ESTADO INICIAL Y GESTIÓN DE LOCALSTORAGE
+           ========================================================================== */
+        const STORAGE_KEY = 'sarita_romantic_app_v1';
+
+        const DEFAULT_DATA = {
+            heroTitle: 'Para mi amor, Sarita 💜',
+            heroSubtitle: 'Cada día a tu lado se siente como mi lugar favorito en el mundo. Aquí guardo nuestros recuerdos, mis palabras y todo lo que amo de ti.',
+            startDate: '2026-10-15T18:00',
+            musicTitle: 'Serenata Estrellada para Sarita',
+            musicDedication: '"Dale play mientras lees cada rincón de esta página. Esta melodía suena suave como la paz que me das."',
+            timeline: [
+                {
+                    id: 1,
+                    date: 'Octubre 2026',
+                    title: 'El día que nos conocimos en el campamento ⛺',
+                    description: 'Entre risas, fogatas y miradas que decían más que mil palabras, comenzó la historia más bonita de mi vida.'
+                },
+                {
+                    id: 2,
+                    date: 'Octubre 2026',
+                    title: 'Nuestra primera cita ✨',
+                    description: 'El tiempo pasó volando hablando contigo. Ese día supe que quería seguir descubriendo el mundo a tu lado.'
+                },
+                {
+                    id: 3,
+                    date: 'Hoy y Siempre',
+                    title: 'Nuestro futuro juntos 💜',
+                    description: 'Todos los viajes, metas, tardes de café y sueños que vamos a construir de la mano.'
+                }
+            ],
+            letters: [
+                {
+                    id: 1,
+                    title: 'Ábreme cuando me extrañes',
+                    icon: '🌙',
+                    content: 'Mi amor, si estás leyendo esto es porque la distancia o el reloj nos tienen un ratito separados. Cierra los ojos un segundo e imagina que te doy ese abrazo apretado donde todo se calma. Sin importar dónde esté, mi corazón siempre está contigo. Te amo muchísimo, Sarita.'
+                },
+                {
+                    id: 2,
+                    title: 'Ábreme cuando tengas un día pesado',
+                    icon: '🫂',
+                    content: 'Respira hondo, mi vida. Sé que hoy las cosas pueden sentirse agotadoras, pero quiero recordarte lo increíblemente fuerte, capaz y valiosa que eres. No tienes que cargar con todo sola; aquí estoy yo para escucharte, consentirte y recordarte lo mucho que te admiro.'
+                },
+                {
+                    id: 3,
+                    title: 'Ábreme cuando quieras sonreír',
+                    icon: '✨',
+                    content: '¿Sabías que tu risa es mi sonido favorito en todo el universo? Eres la persona más dulce, auténtica y hermosa que conozco. Gracias por llenar mis días de luz y ternura. ¡Sonríe ahora mismo, que te ves preciosa!'
+                },
+                {
+                    id: 4,
+                    title: 'Ábreme cuando estés estudiando',
+                    icon: '📚',
+                    content: '¡Tú puedes con esto y con mucho más, mi futura profesional brillante! Estoy súper orgulloso de tu disciplina y de todo el esfuerzo que le pones a tus sueños. Tómate un sorbito de agua, estírate un momento y sigue adelante. ¡Te mando un beso enorme!'
+                }
+            ],
+            reasons: [
+                'Porque tu sonrisa tiene el poder de iluminar hasta mis días más nublados.',
+                'Por la ternura con la que me miras cuando estamos juntos.',
+                'Porque contigo hasta el plan más sencillo se convierte en mi mejor recuerdo.',
+                'Por tu corazón tan noble, empático y lleno de luz.',
+                'Porque me inspiras a ser una mejor persona cada día.',
+                'Por la paz tan bonita que siento cada vez que te abrazo.',
+                'Por tu sentido del humor y todas nuestras risas espontáneas.',
+                'Simplemente porque eres tú, Sarita, y no cambiaría nada de ti.'
+            ],
+            wheelOptions: [
+                'Noche de películas y comida rica 🍕',
+                'Tarde de café y caminata ☕',
+                'Escapada de fin de semana 🚗',
+                'Cocinar juntos nuestra cena 🍝',
+                'Picnic al aire libre 🌸',
+                'Tarde de juegos y postres 🍨'
+            ],
+            coupons: [
+                {
+                    id: 1,
+                    title: 'Vale por un masaje relajante',
+                    description: 'Incluye música suave, cero estrés y toda mi dedicación para consentirte.',
+                    redeemed: false
+                },
+                {
+                    id: 2,
+                    title: 'Vale por tu comida favorita',
+                    description: 'Tú eliges el lugar o lo que quieras pedir, yo me encargo de todo.',
+                    redeemed: false
+                },
+                {
+                    id: 3,
+                    title: 'Vale por una tarde de pelis sin quejas',
+                    description: 'Tú tienes el control absoluto del televisor y elegimos tus películas favoritas.',
+                    redeemed: false
+                },
+                {
+                    id: 4,
+                    title: 'Vale por un abrazo infinito',
+                    description: 'Canjeable en cualquier momento y lugar, con besitos incluidos.',
+                    redeemed: false
+                }
+            ],
+            photos: [
+                {
+                    id: 1,
+                    src: 'https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=800&q=80',
+                    caption: 'Donde todo comenzó 💜',
+                    date: 'Octubre 2026',
+                    rotation: '-2deg'
+                },
+                {
+                    id: 2,
+                    src: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80',
+                    caption: 'Atardeceres que saben mejor contigo',
+                    date: 'Noviembre 2026',
+                    rotation: '2deg'
+                },
+                {
+                    id: 3,
+                    src: 'https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=800&q=80',
+                    caption: 'Mi lugar favorito siempre será a tu lado',
+                    date: 'Para siempre',
+                    rotation: '-1.5deg'
+                }
+            ]
+        };
+
+        let appData = loadData();
+        let isEditMode = false;
+
+        function loadData() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    return { ...DEFAULT_DATA, ...JSON.parse(saved) };
+                }
+            } catch (e) {
+                console.warn('Error leyendo localStorage:', e);
+            }
+            return JSON.parse(JSON.stringify(DEFAULT_DATA));
+        }
+
+        function saveData(showNotification = true) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+                if (showNotification) showToast('Guardado con amor 💜');
+            } catch (e) {
+                console.warn('No se pudo guardar en localStorage (posible límite de tamaño por imágenes):', e);
+                showToast('Memoria llena: intenta subir fotos más ligeras');
+            }
+        }
+
+        function resetAllData() {
+            localStorage.removeItem(STORAGE_KEY);
+            appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+            renderAll();
+            showToast('Contenido restaurado al original ✨');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2600);
+        }
+
+        /* ==========================================================================
+           2. MODO EDICIÓN EN PANTALLA
+           ========================================================================== */
+        function toggleEditMode() {
+            isEditMode = !isEditMode;
+            const banner = document.getElementById('edit-banner');
+            const label = document.getElementById('edit-mode-label');
+            const editables = document.querySelectorAll('.editable-field');
+            const editOnlyBtns = document.querySelectorAll('.edit-only');
+
+            if (isEditMode) {
+                banner.classList.remove('hidden');
+                label.textContent = 'Listo ✓';
+                editables.forEach(el => {
+                    el.setAttribute('contenteditable', 'true');
+                    el.classList.add('ring-2', 'ring-lavender-400', 'ring-dashed', 'rounded-xl', 'px-2', 'bg-white/60');
+                });
+                editOnlyBtns.forEach(btn => btn.classList.remove('hidden'));
+            } else {
+                banner.classList.add('hidden');
+                label.textContent = 'Personalizar';
+                editables.forEach(el => {
+                    el.setAttribute('contenteditable', 'false');
+                    el.classList.remove('ring-2', 'ring-lavender-400', 'ring-dashed', 'rounded-xl', 'px-2', 'bg-white/60');
+                });
+                editOnlyBtns.forEach(btn => btn.classList.add('hidden'));
+                saveEditableTexts();
+            }
+            renderTimeline();
+            renderLetters();
+            renderGallery();
+        }
+
+        function saveEditableTexts() {
+            appData.heroTitle = document.getElementById('hero-title').innerText.trim();
+            appData.heroSubtitle = document.getElementById('hero-subtitle').innerText.trim();
+            appData.musicTitle = document.getElementById('music-title').innerText.trim();
+            appData.musicDedication = document.getElementById('music-dedication').innerText.trim();
+            saveData(true);
+        }
+
+        /* ==========================================================================
+           3. CONTADOR EN TIEMPO REAL
+           ========================================================================== */
+        function updateCounter() {
+            const start = new Date(appData.startDate).getTime();
+            const now = Date.now();
+            const diff = Math.max(0, now - start);
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / (1000 * 60)) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('count-days').textContent = days;
+            document.getElementById('count-hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('count-minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('count-seconds').textContent = String(seconds).padStart(2, '0');
+
+            const dateObj = new Date(appData.startDate);
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('start-date-display').textContent = `Desde el ${dateObj.toLocaleDateString('es-ES', options)}`;
+        }
+
+        function openDateModal() {
+            document.getElementById('start-date-input').value = appData.startDate;
+            document.getElementById('date-modal').classList.remove('hidden');
+        }
+
+        function saveStartDate(e) {
+            e.preventDefault();
+            appData.startDate = document.getElementById('start-date-input').value;
+            saveData();
+            updateCounter();
+            closeModal('date-modal');
+        }
+
+        /* ==========================================================================
+           4. LÍNEA DE TIEMPO (NUESTRA HISTORIA)
+           ========================================================================== */
+        function renderTimeline() {
+            const container = document.getElementById('timeline-container');
+            container.innerHTML = '';
+
+            appData.timeline.forEach((item, index) => {
+                const isEven = index % 2 === 0;
+                const card = document.createElement('div');
+                card.className = `relative flex flex-col sm:flex-row items-start sm:items-center ${isEven ? 'sm:flex-row-reverse' : ''}`;
+
+                card.innerHTML = `
+                    <!-- Punto central -->
+                    <div class="absolute left-5 sm:left-1/2 w-4 h-4 rounded-full bg-gradient-to-tr from-lavender-600 to-blush-400 border-4 border-white shadow -translate-x-1/2 mt-5 sm:mt-0 z-10"></div>
+
+                    <!-- Espacio vacío alternado en desktop -->
+                    <div class="hidden sm:block sm:w-1/2"></div>
+
+                    <!-- Tarjeta del hito -->
+                    <div class="w-full pl-12 sm:pl-0 sm:w-1/2 ${isEven ? 'sm:pr-10' : 'sm:pl-10'}">
+                        <div class="bg-white/90 backdrop-blur-sm rounded-2xl p-5 sm:p-6 border border-lavender-100 shadow-md hover:shadow-lg transition-all relative group">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="inline-block px-3 py-0.5 rounded-full bg-lavender-100 text-lavender-700 text-xs font-bold">
+                                    ${escapeHTML(item.date)}
+                                </span>
+                                <div class="${isEditMode ? 'flex' : 'hidden group-hover:flex'} items-center gap-1">
+                                    <button onclick="openTimelineModal(${item.id})" title="Editar" class="p-1.5 rounded-full hover:bg-lavender-100 text-lavender-700">
+                                        <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                    <button onclick="deleteTimelineItem(${item.id})" title="Eliminar" class="p-1.5 rounded-full hover:bg-blush-100 text-blush-500">
+                                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-purple-950">${escapeHTML(item.title)}</h3>
+                            <p class="text-sm text-purple-900/75 mt-2 leading-relaxed">${escapeHTML(item.description)}</p>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        function openTimelineModal(id = null) {
+            const modal = document.getElementById('timeline-modal');
+            const heading = document.getElementById('timeline-modal-heading');
+            if (id) {
+                const item = appData.timeline.find(t => t.id === id);
+                heading.textContent = 'Editar Momento ✨';
+                document.getElementById('timeline-edit-id').value = item.id;
+                document.getElementById('timeline-date-input').value = item.date;
+                document.getElementById('timeline-title-input').value = item.title;
+                document.getElementById('timeline-desc-input').value = item.description;
+            } else {
+                heading.textContent = 'Nuevo Momento en Nuestra Historia ✨';
+                document.getElementById('timeline-edit-id').value = '';
+                document.getElementById('timeline-date-input').value = '';
+                document.getElementById('timeline-title-input').value = '';
+                document.getElementById('timeline-desc-input').value = '';
+            }
+            modal.classList.remove('hidden');
+        }
+
+        function saveTimelineItem(e) {
+            e.preventDefault();
+            const editId = document.getElementById('timeline-edit-id').value;
+            const date = document.getElementById('timeline-date-input').value.trim();
+            const title = document.getElementById('timeline-title-input').value.trim();
+            const description = document.getElementById('timeline-desc-input').value.trim();
+
+            if (editId) {
+                const idx = appData.timeline.findIndex(t => t.id == editId);
+                if (idx !== -1) appData.timeline[idx] = { id: Number(editId), date, title, description };
+            } else {
+                appData.timeline.push({ id: Date.now(), date, title, description });
+            }
+
+            saveData();
+            renderTimeline();
+            closeModal('timeline-modal');
+        }
+
+        function deleteTimelineItem(id) {
+            appData.timeline = appData.timeline.filter(t => t.id !== id);
+            saveData();
+            renderTimeline();
+        }
+
+        /* ==========================================================================
+           5. CARTAS DE AMOR ("ÁBREME CUANDO...")
+           ========================================================================== */
+        function renderLetters() {
+            const grid = document.getElementById('letters-grid');
+            grid.innerHTML = '';
+
+            appData.letters.forEach(letter => {
+                const card = document.createElement('div');
+                card.className = 'envelope-card bg-white/95 rounded-2xl p-6 border border-lavender-200/80 shadow-md hover:shadow-xl hover:-translate-y-1.5 cursor-pointer flex flex-col justify-between group';
+                card.onclick = (e) => {
+                    if (e.target.closest('.delete-letter-btn')) return;
+                    openLetter(letter.id);
+                };
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-11 h-11 rounded-2xl bg-gradient-to-br from-lavender-100 to-blush-100 flex items-center justify-center text-2xl shadow-sm group-hover:scale-110 transition-transform">
+                                ${letter.icon || '💌'}
+                            </span>
+                            <button onclick="deleteLetter(${letter.id})" title="Eliminar carta"
+                                class="delete-letter-btn ${isEditMode ? 'flex' : 'hidden group-hover:flex'} p-1.5 rounded-full hover:bg-blush-100 text-blush-500">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                        <h3 class="font-serif text-lg font-bold text-purple-950 leading-snug">
+                            ${escapeHTML(letter.title)}
+                        </h3>
+                    </div>
+
+                    <div class="mt-6 pt-3 border-t border-lavender-50 flex items-center justify-between text-xs font-bold text-lavender-600">
+                        <span>Abrir sobre</span>
+                        <i data-lucide="heart" class="w-4 h-4 fill-lavender-200 group-hover:fill-blush-400 group-hover:text-blush-500 transition-colors"></i>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        function openLetter(id) {
+            const letter = appData.letters.find(l => l.id === id);
+            if (!letter) return;
+            document.getElementById('modal-letter-title').textContent = letter.title;
+            document.getElementById('modal-letter-body').textContent = letter.content;
+            document.getElementById('letter-modal').classList.remove('hidden');
+        }
+
+        function openNewLetterModal() {
+            document.getElementById('letter-title-input').value = '';
+            document.getElementById('letter-content-input').value = '';
+            document.getElementById('new-letter-modal').classList.remove('hidden');
+        }
+
+        function saveNewLetter(e) {
+            e.preventDefault();
+            const title = document.getElementById('letter-title-input').value.trim();
+            const content = document.getElementById('letter-content-input').value.trim();
+            const icons = ['💌', '💜', '🌸', '✨', '🦋'];
+            const icon = icons[Math.floor(Math.random() * icons.length)];
+
+            appData.letters.push({ id: Date.now(), title, icon, content });
+            saveData();
+            renderLetters();
+            closeModal('new-letter-modal');
+        }
+
+        function deleteLetter(id) {
+            appData.letters = appData.letters.filter(l => l.id !== id);
+            saveData();
+            renderLetters();
+        }
+
+        /* ==========================================================================
+           6. RAZONES POR LAS QUE TE AMO
+           ========================================================================== */
+        let currentReasonIndex = 0;
+
+        function showNextReason() {
+            if (appData.reasons.length === 0) return;
+            currentReasonIndex = (currentReasonIndex + 1) % appData.reasons.length;
+            const textEl = document.getElementById('reason-text');
+            const counterEl = document.getElementById('reason-counter');
+
+            textEl.style.opacity = '0';
+            textEl.style.transform = 'translateY(8px)';
+
+            setTimeout(() => {
+                counterEl.textContent = `Razón #${currentReasonIndex + 1} de ${appData.reasons.length}`;
+                textEl.textContent = `"${appData.reasons[currentReasonIndex]}"`;
+                textEl.style.opacity = '1';
+                textEl.style.transform = 'translateY(0)';
+            }, 180);
+        }
+
+        function addReason(e) {
+            e.preventDefault();
+            const input = document.getElementById('new-reason-input');
+            const val = input.value.trim();
+            if (!val) return;
+            appData.reasons.push(val);
+            currentReasonIndex = appData.reasons.length - 1;
+            input.value = '';
+            saveData();
+            document.getElementById('reason-counter').textContent = `Razón #${currentReasonIndex + 1} de ${appData.reasons.length}`;
+            document.getElementById('reason-text').textContent = `"${val}"`;
+        }
+
+        /* ==========================================================================
+           7. RULETA DE CITAS / PLANES JUNTOS
+           ========================================================================== */
+        let wheelAngle = 0;
+        let isSpinning = false;
+        const WHEEL_COLORS = ['#E9D5FF', '#FECDD3', '#DDD6FE', '#FFE4E6', '#F3E8FF', '#FBCFE8'];
+
+        function drawWheel() {
+            const canvas = document.getElementById('wheel-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const options = appData.wheelOptions;
+            const numOptions = options.length || 1;
+            const arc = (2 * Math.PI) / numOptions;
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const radius = centerX - 6;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = 0; i < numOptions; i++) {
+                const angle = wheelAngle + i * arc;
+                ctx.beginPath();
+                ctx.fillStyle = WHEEL_COLORS[i % WHEEL_COLORS.length];
+                ctx.moveTo(centerX, centerY);
+                ctx.arc(centerX, centerY, radius, angle, angle + arc);
+                ctx.lineTo(centerX, centerY);
+                ctx.fill();
+                ctx.strokeStyle = '#FFFFFF';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                // Texto dentro de cada segmento
+                ctx.save();
+                ctx.translate(centerX, centerY);
+                ctx.rotate(angle + arc / 2);
+                ctx.textAlign = 'right';
+                ctx.fillStyle = '#4C1D95';
+                ctx.font = 'bold 12px "Plus Jakarta Sans", sans-serif';
+                const label = options[i].length > 22 ? options[i].substring(0, 20) + '...' : options[i];
+                ctx.fillText(label, radius - 18, 4);
+                ctx.restore();
+            }
+        }
+
+        function spinWheel() {
+            if (isSpinning || appData.wheelOptions.length === 0) return;
+            isSpinning = true;
+            const resultEl = document.getElementById('wheel-result');
+            resultEl.textContent = 'Eligiendo nuestra cita... ✨';
+
+            const extraSpins = 5 + Math.random() * 5;
+            const targetAngle = wheelAngle + extraSpins * 2 * Math.PI;
+            const duration = 3500;
+            const startAngle = wheelAngle;
+            const startTime = performance.now();
+
+            function animateSpin(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                // Ease out cubic
+                const easeOut = 1 - Math.pow(1 - progress, 3);
+                wheelAngle = startAngle + (targetAngle - startAngle) * easeOut;
+                drawWheel();
+
+                if (progress < 1) {
+                    requestAnimationFrame(animateSpin);
+                } else {
+                    isSpinning = false;
+                    // Calcular segmento ganador (puntero arriba = -PI/2 o 3*PI/2)
+                    const numOptions = appData.wheelOptions.length;
+                    const arc = (2 * Math.PI) / numOptions;
+                    const normalizedAngle = (1.5 * Math.PI - (wheelAngle % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+                    const winningIndex = Math.floor(normalizedAngle / arc) % numOptions;
+
+                    resultEl.textContent = appData.wheelOptions[winningIndex];
+                    launchConfetti();
+                }
+            }
+            requestAnimationFrame(animateSpin);
+        }
+
+        function renderWheelOptionsList() {
+            const list = document.getElementById('wheel-options-list');
+            list.innerHTML = '';
+            appData.wheelOptions.forEach((opt, idx) => {
+                const chip = document.createElement('span');
+                chip.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-lavender-50 border border-lavender-200 text-xs text-purple-900 font-medium';
+                chip.innerHTML = `
+                    <span>${escapeHTML(opt)}</span>
+                    ${appData.wheelOptions.length > 2 ? `<button onclick="removeWheelOption(${idx})" class="text-blush-500 hover:text-blush-700 font-bold ml-1">&times;</button>` : ''}
+                `;
+                list.appendChild(chip);
+            });
+            drawWheel();
+        }
+
+        function addWheelOption(e) {
+            e.preventDefault();
+            const input = document.getElementById('new-plan-input');
+            const val = input.value.trim();
+            if (!val) return;
+            appData.wheelOptions.push(val);
+            input.value = '';
+            saveData();
+            renderWheelOptionsList();
+        }
+
+        function removeWheelOption(index) {
+            if (appData.wheelOptions.length <= 2) return;
+            appData.wheelOptions.splice(index, 1);
+            saveData();
+            renderWheelOptionsList();
+        }
+
+        /* ==========================================================================
+           8. CUPONERA DE AMOR CANJEABLE
+           ========================================================================== */
+        function renderCoupons() {
+            const grid = document.getElementById('coupons-grid');
+            grid.innerHTML = '';
+
+            appData.coupons.forEach(coupon => {
+                const card = document.createElement('div');
+                card.className = `relative rounded-2xl p-6 border-2 border-dashed transition-all ${
+                    coupon.redeemed
+                        ? 'bg-gray-50/90 border-lavender-200 opacity-80'
+                        : 'bg-gradient-to-r from-white via-lavender-50/50 to-blush-50/50 border-lavender-300 shadow-md hover:shadow-lg'
+                }`;
+
+                card.innerHTML = `
+                    <div class="coupon-notch-left border-r border-lavender-200"></div>
+                    <div class="coupon-notch-right border-l border-lavender-200"></div>
+
+                    <div class="flex items-start justify-between gap-4">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-widest text-blush-500">Cupón Especial • Sarita</span>
+                            <h3 class="font-serif text-xl font-bold text-purple-950 mt-1">${escapeHTML(coupon.title)}</h3>
+                            <p class="text-sm text-purple-900/75 mt-1.5">${escapeHTML(coupon.description)}</p>
+                        </div>
+
+                        <div class="shrink-0 flex flex-col items-end gap-2">
+                            ${coupon.redeemed
+                                ? `<span class="redeemed-stamp text-xs">Canjeado 💜</span>`
+                                : `<button onclick="redeemCoupon(${coupon.id})" class="px-4 py-2 rounded-full bg-gradient-to-r from-lavender-600 to-blush-500 text-white text-xs font-bold shadow hover:scale-105 active:scale-95 transition">Canjear vale</button>`
+                            }
+                            ${isEditMode ? `<button onclick="deleteCoupon(${coupon.id})" class="text-xs text-blush-500 underline">Eliminar</button>` : ''}
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function redeemCoupon(id) {
+            const coupon = appData.coupons.find(c => c.id === id);
+            if (!coupon || coupon.redeemed) return;
+            coupon.redeemed = true;
+            saveData(false);
+            renderCoupons();
+            launchConfetti();
+            showToast(`¡Cupón "${coupon.title}" canjeado! 💜`);
+        }
+
+        function resetAllCoupons() {
+            appData.coupons.forEach(c => c.redeemed = false);
+            saveData(false);
+            renderCoupons();
+            showToast('Todos los cupones están listos para usarse de nuevo 🎟️');
+        }
+
+        function openCouponModal() {
+            document.getElementById('coupon-title-input').value = '';
+            document.getElementById('coupon-desc-input').value = '';
+            document.getElementById('coupon-modal').classList.remove('hidden');
+        }
+
+        function saveNewCoupon(e) {
+            e.preventDefault();
+            const title = document.getElementById('coupon-title-input').value.trim();
+            const description = document.getElementById('coupon-desc-input').value.trim();
+            appData.coupons.push({ id: Date.now(), title, description, redeemed: false });
+            saveData();
+            renderCoupons();
+            closeModal('coupon-modal');
+        }
+
+        function deleteCoupon(id) {
+            appData.coupons = appData.coupons.filter(c => c.id !== id);
+            saveData();
+            renderCoupons();
+        }
+
+        /* ==========================================================================
+           9. ÁLBUM DE RECUERDOS POLAROID (CON FILEREADER Y COMPRESIÓN)
+           ========================================================================== */
+        function renderGallery() {
+            const grid = document.getElementById('gallery-grid');
+            grid.innerHTML = '';
+
+            appData.photos.forEach(photo => {
+                const item = document.createElement('div');
+                item.className = 'polaroid-card rounded-xl relative group';
+                item.style.transform = `rotate(${photo.rotation || '0deg'})`;
+
+                item.innerHTML = `
+                    <div class="aspect-[4/3] w-full overflow-hidden rounded-lg bg-lavender-50 relative">
+                        <img src="${photo.src}" alt="${escapeHTML(photo.caption)}"
+                            onerror="this.src='https://placehold.co/600x450/F3E8FF/7E22CE?text=Recuerdo+Especial+💜'"
+                            class="w-full h-full object-cover">
+                        <button onclick="deletePhoto(${photo.id})" title="Eliminar foto"
+                            class="${isEditMode ? 'flex' : 'hidden group-hover:flex'} absolute top-2 right-2 w-8 h-8 rounded-full bg-white/90 text-blush-500 items-center justify-center shadow hover:bg-blush-50">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <div class="mt-4 text-center px-1">
+                        <p class="font-handwriting text-2xl text-purple-950 leading-tight">${escapeHTML(photo.caption)}</p>
+                        <span class="block text-[11px] font-semibold text-lavender-500 mt-1">${escapeHTML(photo.date)}</span>
+                    </div>
+                `;
+                grid.appendChild(item);
+            });
+            lucide.createIcons();
+        }
+
+        function openPhotoModal() {
+            document.getElementById('photo-file-input').value = '';
+            document.getElementById('photo-caption-input').value = '';
+            document.getElementById('photo-date-input').value = '';
+            document.getElementById('photo-modal').classList.remove('hidden');
+        }
+
+        function savePhoto(e) {
+            e.preventDefault();
+            const fileInput = document.getElementById('photo-file-input');
+            const caption = document.getElementById('photo-caption-input').value.trim();
+            const date = document.getElementById('photo-date-input').value.trim();
+            const file = fileInput.files[0];
+
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                // Redimensionar suavemente en canvas para evitar saturar localStorage
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxW = 800;
+                    const scale = Math.min(1, maxW / img.width);
+                    canvas.width = img.width * scale;
+                    canvas.height = img.height * scale;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+                    const rotations = ['-2deg', '1.5deg', '-1deg', '2deg'];
+                    const rotation = rotations[Math.floor(Math.random() * rotations.length)];
+
+                    appData.photos.unshift({
+                        id: Date.now(),
+                        src: compressedDataUrl,
+                        caption,
+                        date,
+                        rotation
+                    });
+                    saveData();
+                    renderGallery();
+                    closeModal('photo-modal');
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function deletePhoto(id) {
+            appData.photos = appData.photos.filter(p => p.id !== id);
+            saveData();
+            renderGallery();
+        }
+
+        /* ==========================================================================
+           10. CAJA DE MÚSICA AMBIENTAL (WEB AUDIO API)
+           ========================================================================== */
+        let audioCtx = null;
+        let isPlayingMusic = false;
+        let musicInterval = null;
+        let noteStep = 0;
+
+        // Progresión dulce estilo caja de música (Fmaj7 - Em7 - Dm7 - Cmaj7)
+        const MELODY_NOTES = [
+            349.23, 440.00, 523.25, 659.25, // Fmaj7
+            329.63, 392.00, 493.88, 587.33, // Em7
+            293.66, 349.23, 440.00, 523.25, // Dm7
+            261.63, 329.63, 392.00, 493.88  // Cmaj7
+        ];
+
+        function playMusicNote(freq) {
+            if (!audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+            gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.8);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start();
+            osc.stop(audioCtx.currentTime + 1.85);
+        }
+
+        function toggleMusic() {
+            const vinyl = document.getElementById('vinyl-disc');
+            const badge = document.getElementById('music-badge');
+            const statusText = document.getElementById('music-status-text');
+            const mainBtn = document.getElementById('music-main-btn');
+
+            if (!isPlayingMusic) {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                isPlayingMusic = true;
+                vinyl.classList.add('animate-spin-slow');
+                badge.textContent = 'Sonando suavemente...';
+                statusText.textContent = 'Pausar';
+                mainBtn.innerHTML = '<i data-lucide="pause" class="w-6 h-6"></i>';
+                lucide.createIcons();
+
+                playMusicNote(MELODY_NOTES[noteStep % MELODY_NOTES.length]);
+                noteStep++;
+                musicInterval = setInterval(() => {
+                    playMusicNote(MELODY_NOTES[noteStep % MELODY_NOTES.length]);
+                    noteStep++;
+                }, 650);
+            } else {
+                isPlayingMusic = false;
+                clearInterval(musicInterval);
+                vinyl.classList.remove('animate-spin-slow');
+                badge.textContent = 'En pausa';
+                statusText.textContent = 'Música';
+                mainBtn.innerHTML = '<i data-lucide="play" class="w-6 h-6 ml-0.5"></i>';
+                lucide.createIcons();
+            }
+        }
+
+        /* ==========================================================================
+           11. MINIJUEGO: ATRAPA LOS CORAZONES
+           ========================================================================== */
+        let gameActive = false;
+        let gameScore = 0;
+        let gameHearts = [];
+        let basketX = 0.5; // Proporción 0 a 1
+        let gameAnimId = null;
+
+        function startHeartGame() {
+            const container = document.getElementById('game-container');
+            const canvas = document.getElementById('game-canvas');
+            const overlay = document.getElementById('game-overlay');
+
+            canvas.width = container.clientWidth;
+            canvas.height = container.clientHeight;
+
+            gameScore = 0;
+            gameHearts = [];
+            gameActive = true;
+            overlay.classList.add('hidden');
+            updateGameScoreUI();
+
+            if (gameAnimId) cancelAnimationFrame(gameAnimId);
+            gameLoop();
+        }
+
+        function updateGameScoreUI() {
+            document.getElementById('game-score').textContent = `${gameScore} / 10`;
+        }
+
+        function gameLoop() {
+            if (!gameActive) return;
+            const canvas = document.getElementById('game-canvas');
+            const ctx = canvas.getContext('2d');
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Generar nuevos corazones
+            if (Math.random() < 0.035) {
+                gameHearts.push({
+                    x: Math.random() * (canvas.width - 40) + 20,
+                    y: -25,
+                    speed: 2.2 + Math.random() * 2.2,
+                    size: 24 + Math.random() * 8
+                });
+            }
+
+            // Dibujar canasta / receptor
+            const basketWidth = 84;
+            const basketHeight = 22;
+            const bx = basketX * (canvas.width - basketWidth);
+            const by = canvas.height - 36;
+
+            ctx.fillStyle = '#9333EA';
+            ctx.beginPath();
+            ctx.roundRect(bx, by, basketWidth, basketHeight, 12);
+            ctx.fill();
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = 'bold 11px "Plus Jakarta Sans", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('SARITA 💜', bx + basketWidth / 2, by + 15);
+
+            // Actualizar y dibujar corazones
+            for (let i = gameHearts.length - 1; i >= 0; i--) {
+                const h = gameHearts[i];
+                h.y += h.speed;
+
+                ctx.font = `${h.size}px serif`;
+                ctx.textAlign = 'center';
+                ctx.fillText('💜', h.x, h.y);
+
+                // Colisión con la canasta
+                if (h.y >= by - 5 && h.y <= by + basketHeight + 10 && h.x >= bx - 10 && h.x <= bx + basketWidth + 10) {
+                    gameHearts.splice(i, 1);
+                    gameScore++;
+                    updateGameScoreUI();
+
+                    if (gameScore >= 10) {
+                        winHeartGame();
+                        return;
+                    }
+                    continue;
+                }
+
+                if (h.y > canvas.height + 30) {
+                    gameHearts.splice(i, 1);
+                }
+            }
+
+            gameAnimId = requestAnimationFrame(gameLoop);
+        }
+
+        function winHeartGame() {
+            gameActive = false;
+            launchConfetti();
+            const overlay = document.getElementById('game-overlay');
+            document.getElementById('game-overlay-title').textContent = '¡Lo lograste, mi amor! 🎉💜';
+            document.getElementById('game-overlay-desc').innerHTML =
+                '<strong>Mensaje Secreto Desbloqueado:</strong><br>"Así como atrapaste estos 10 corazones, tú atrapaste el mío desde el primer día. ¡Te amo con toda mi alma, Sarita!"';
+            overlay.classList.remove('hidden');
+        }
+
+        // Controles táctiles y de mouse para el minijuego
+        const gameContainer = document.getElementById('game-container');
+        gameContainer.addEventListener('mousemove', (e) => {
+            const rect = gameContainer.getBoundingClientRect();
+            basketX = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        });
+        gameContainer.addEventListener('touchmove', (e) => {
+            if (e.touches.length > 0) {
+                const rect = gameContainer.getBoundingClientRect();
+                basketX = Math.max(0, Math.min(1, (e.touches[0].clientX - rect.left) / rect.width));
+            }
+        }, { passive: true });
+
+        /* ==========================================================================
+           12. UTILIDADES, PARTÍCULAS Y RENDERIZADO INICIAL
+           ========================================================================== */
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function launchConfetti() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 65,
+                    spread: 70,
+                    origin: { y: 0.65 },
+                    colors: ['#A855F7', '#FB7185', '#E9D5FF', '#FECDD3']
+                });
+            }
+        }
+
+        function escapeHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        function createBackgroundHearts() {
+            const container = document.getElementById('floating-hearts-container');
+            const symbols = ['💜', '🌸', '✨', '💕'];
+            for (let i = 0; i < 14; i++) {
+                const el = document.createElement('div');
+                el.className = 'floating-heart';
+                el.textContent = symbols[i % symbols.length];
+                el.style.left = `${Math.random() * 100}vw`;
+                el.style.fontSize = `${14 + Math.random() * 16}px`;
+                el.style.setProperty('--duration', `${14 + Math.random() * 14}s`);
+                el.style.animationDelay = `${Math.random() * 10}s`;
+                container.appendChild(el);
+            }
+        }
+
+        function renderAll() {
+            document.getElementById('hero-title').textContent = appData.heroTitle;
+            document.getElementById('hero-subtitle').textContent = appData.heroSubtitle;
+            document.getElementById('music-title').textContent = appData.musicTitle;
+            document.getElementById('music-dedication').textContent = appData.musicDedication;
+
+            if (appData.reasons.length > 0) {
+                document.getElementById('reason-counter').textContent = `Razón #1 de ${appData.reasons.length}`;
+                document.getElementById('reason-text').textContent = `"${appData.reasons[0]}"`;
+            }
+
+            updateCounter();
+            renderTimeline();
+            renderLetters();
+            renderWheelOptionsList();
+            renderCoupons();
+            renderGallery();
+            lucide.createIcons();
+        }
+
+        window.addEventListener('resize', () => {
+            const container = document.getElementById('game-container');
+            const canvas = document.getElementById('game-canvas');
+            if (container && canvas) {
+                canvas.width = container.clientWidth;
+                canvas.height = container.clientHeight;
+            }
+        });
+
+        window.onload = function() {
+            createBackgroundHearts();
+            renderAll();
+            setInterval(updateCounter, 1000);
+        };
+    </script>
+</body>
+</html>
